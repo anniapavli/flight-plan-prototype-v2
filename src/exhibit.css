@@ -1,0 +1,720 @@
+/* Part 1 physical exhibition: flattened scene, hotspots and foreground close-ups.
+   Uses design-system tokens only. Scoped to the scene and .closeup sections so the
+   mobile mission styles are untouched. */
+
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+html.overlay-open,html.overlay-open body{overflow:hidden}
+
+/* ---------- Scene ---------- */
+#scene{
+  position:fixed;inset:0;z-index:0;display:block;margin:0;border:0;min-height:0;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;background:#8fd0f5;
+}
+.scene-art{
+  position:relative;aspect-ratio:1671/941;height:100vh;height:100dvh;width:auto;margin:auto;
+}
+.scene-image{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.hotspots{position:absolute;inset:0}
+#scene .hotspot{
+  position:absolute;margin:0;padding:0;border:0;border-radius:28px;
+  left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);
+  width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);
+  background:transparent;color:inherit;box-shadow:none;cursor:pointer;
+  touch-action:manipulation;filter:none;
+}
+@media(hover:hover) and (pointer:fine){
+  #scene .hotspot:hover{background:rgba(255,248,232,.16);box-shadow:inset 0 0 0 4px rgba(255,248,232,.92)}
+}
+#scene .hotspot:focus-visible{
+  outline:4px solid var(--bark);outline-offset:-4px;
+  box-shadow:inset 0 0 0 8px var(--cream);background:rgba(255,248,232,.14);
+}
+#scene .hotspot:active{background:rgba(255,248,232,.24)}
+.scene-hint{
+  position:fixed;left:50%;bottom:10px;transform:translateX(-50%);margin:0;
+  padding:7px 16px;border-radius:var(--radius-pill);background:var(--cream);color:var(--bark);
+  font:800 14px/1.2 var(--font-body);box-shadow:var(--ledge-sm);pointer-events:none;white-space:nowrap;
+}
+#scene.dimmed .scene-hint,html.overlay-open .scene-header{visibility:hidden}
+
+/* Opening a station: blur and darken the same mounted image. */
+#scene::after{content:"";position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none}
+#scene.dimmed::after{opacity:1}
+#scene.dimmed .scene-art{filter:blur(4px);scale:1.02}
+@media(prefers-reduced-motion:no-preference){
+  .scene-art{transition:filter .24s ease-out,scale .24s ease-out}
+  #scene::after{transition:opacity .24s ease-out}
+}
+
+.scene-header{position:fixed;top:0;right:0;z-index:3}
+.scene-header #visit-reset{
+  position:static;display:block;margin:12px;min-height:var(--tap-min);padding:10px 16px;
+  border:0;border-radius:var(--radius-pill);background:var(--cream);color:var(--bark);
+  font:400 16px/1 var(--font-display);box-shadow:var(--ledge-sm);
+}
+.scene-header #visit-reset:focus-visible{outline:3px solid var(--bark);outline-offset:3px;box-shadow:var(--ledge-sm)}
+
+/* ---------- Close-up overlay panel ---------- */
+#food-match,#maze,#housing,#pull,#arch,#bird{max-width:none;margin:auto}
+.closeup{
+  position:fixed;z-index:10;inset:0;margin:auto;box-sizing:border-box;
+  width:min(1180px,calc(100vw - 32px));height:fit-content;
+  max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);
+  overflow:auto;overscroll-behavior:contain;
+  padding:16px clamp(16px,2.4vw,30px) 24px;
+  background:var(--cream);color:var(--bark);
+  border-radius:var(--radius-dialog);box-shadow:var(--ledge-dialog);
+  font:700 16px/1.42 var(--font-body);
+}
+#housing{width:min(1100px,calc(100vw - 32px))}
+#pull{width:min(1240px,calc(100vw - 32px))}
+#arch{width:min(1060px,calc(100vw - 32px));line-height:1.42}
+#bird{width:min(940px,calc(100vw - 32px))}
+@media(prefers-reduced-motion:no-preference){
+  .closeup:not([hidden]){animation:closeup-in .22s cubic-bezier(.2,.9,.3,1.12)}
+  @keyframes closeup-in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+}
+.closeup>nav{
+  position:sticky;top:-16px;z-index:5;display:flex;justify-content:space-between;gap:12px;
+  margin:0 0 10px;padding:4px 0 8px;background:var(--cream);
+}
+.closeup .eyebrow{margin:0 0 4px;font:800 12px/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ember-deep)}
+.closeup h1{margin:0 0 8px;font-family:var(--font-display);font-weight:400;line-height:1.05;color:var(--fp-accent,var(--bark))}
+.closeup h2{font-family:var(--font-display);font-weight:400;line-height:1.1;color:var(--bark)}
+.closeup .lead{margin:0 0 12px;color:var(--bark-soft)}
+.closeup p,.closeup li{font-weight:700}
+
+/* Buttons */
+.closeup button{
+  font-family:var(--font-display);font-weight:400;font-size:18px;line-height:1.05;
+  min-height:var(--tap-min);border:0;border-radius:var(--radius-pill);padding:11px 20px;
+  background:var(--cream);color:var(--bark);box-shadow:inset 0 0 0 2px var(--sand),var(--ledge-sm);
+}
+.closeup button:focus-visible{outline:3px solid var(--bark);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.closeup button:hover{background:var(--cream);filter:brightness(1.04)}}
+:is(#back,#maze-back,#housing-back,#pull-back,#arch-back,#bird-back){
+  display:inline-flex;align-items:center;gap:6px;padding-left:12px;
+  background:var(--cream);color:var(--bark);box-shadow:inset 0 0 0 2px var(--sand),var(--ledge-sm);
+}
+.close-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+:is(#reset,#maze-reset,#housing-reset,#pull-reset,#bird-wings){
+  background:var(--fp-accent,var(--ember));color:var(--white);border:0;
+  box-shadow:var(--fp-btn-ledge-sm,0 4px 0 var(--ember-deep));
+}
+:is(#reset,#maze-reset,#housing-reset,#pull-reset,#bird-wings):enabled:active{transform:translateY(3px);box-shadow:none;filter:none}
+#arch{--fp-accent:var(--ember);--fp-btn-ledge-sm:0 4px 0 var(--ember-deep)}
+
+/* Feedback panels */
+.closeup :is(#feedback,#summary,#maze-status,#housing-summary,#pull-fact){
+  margin:10px 0;padding:12px 16px;border-radius:var(--radius-box);
+  background:var(--fp-tint,var(--blush));color:var(--bark);font-weight:800;min-height:0;
+}
+.closeup #pull-fact:empty{background:none;min-height:1.42em}
+.closeup :is(#maze-summary,#pull-summary){
+  margin:12px 0;padding:16px 18px;border-radius:var(--radius-card);
+  background:var(--cream);border:4px solid var(--fp-accent);box-shadow:var(--ledge-md);line-height:1.42;
+}
+.closeup :is(#maze-summary,#pull-summary) h2{margin:0 0 6px;font-size:22px;color:var(--fp-accent)}
+
+/* Two-column close-up layout */
+.station-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:clamp(16px,2.4vw,30px);align-items:start}
+.station-text h1{font-size:34px}
+@media(max-width:860px){.station-grid{grid-template-columns:1fr}}
+
+/* ---------- Food Match ---------- */
+.food-board{position:relative}
+.food-board>img{display:block;width:100%;user-select:none}
+#slots{position:absolute;inset:0}
+#slots .slot{
+  position:absolute;width:22%;aspect-ratio:1;top:43.43%;
+  display:grid;place-items:center;min-height:0;padding:0;border:0;border-radius:50%;background:none;
+}
+#slots .slot:nth-child(1){left:8.81%}
+#slots .slot:nth-child(2){left:38.54%}
+#slots .slot:nth-child(3){left:68.2%}
+#slots .slot.joined{background:none}
+#slots .shape.whole{position:absolute;inset:7%;width:auto;height:auto}
+#slots .shape.whole img{position:absolute;inset:0;width:100%;height:100%}
+#slots .name{
+  position:absolute;bottom:-6%;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:var(--radius-pill);
+  background:var(--crimson);color:var(--white);font:400 17px/1.1 var(--font-display);box-shadow:var(--button-crimson-sm);
+}
+#food-match #puzzle{
+  --size:clamp(84px,8.4vw,116px);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;
+  margin:14px 0 0;padding:16px;border:0;border-radius:var(--radius-card);
+  background:var(--butter);box-shadow:inset 0 0 0 3px rgba(74,37,17,.12);
+}
+#puzzle .half{
+  position:relative;box-sizing:content-box;
+  width:calc(var(--size) / 2);height:var(--size);min-height:0;padding:8px;
+  border:0;background:var(--cream);box-shadow:var(--ledge-md);
+}
+#puzzle .half.left{border-radius:100% 10px 10px 100% / 50% 10px 10px 50%;padding-right:4px}
+#puzzle .half.right{border-radius:10px 100% 100% 10px / 10px 50% 50% 10px;padding-left:4px}
+#puzzle .shape{position:relative;display:block;width:calc(var(--size) / 2);height:var(--size);overflow:hidden;clip-path:none;transform:none}
+#puzzle .shape img{position:absolute;top:0;width:200%;height:100%;max-width:none}
+#puzzle .shape.left img{left:0}
+#puzzle .shape.right img{left:-100%}
+.closeup .shape::before,.closeup .shape::after{content:none}
+#puzzle .half[aria-pressed=true],#puzzle .half.over{background:var(--blush);box-shadow:0 0 0 4px var(--crimson),var(--ledge-md)}
+#puzzle .half[aria-pressed=true]::after{
+  content:"";position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;
+  background:var(--crimson) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;
+  box-shadow:0 0 0 3px var(--cream);
+}
+#puzzle .half.target{outline:3px dashed var(--crimson-deep);outline-offset:3px}
+#puzzle .half:focus-visible{outline:3px solid var(--bark);outline-offset:3px}
+#facts{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+#facts li{margin:0;padding:10px 14px;border-radius:var(--radius-row);background:var(--blush)}
+#facts strong{color:var(--crimson)}
+
+/* ---------- Maze ---------- */
+.maze-frame{position:relative}
+.maze-frame>img{display:block;width:100%;user-select:none}
+/* The board art has its painted path removed, so the playable grooves sit straight on the wood:
+   no fill, no edge. Movement follows the tested channel graph only. */
+.maze-inner{
+  position:absolute;left:4%;right:4.6%;top:28.5%;bottom:10.7%;
+  display:flex;align-items:center;justify-content:center;
+  background:none;
+}
+#maze #board{
+  position:relative;height:96%;width:auto;aspect-ratio:580/420;margin:0;
+  background:none;border-radius:0;box-shadow:none;
+}
+#maze #board svg{display:block;width:100%;height:100%}
+/* Carved groove, coloured from the supplied board's own painted groove:
+   light lower lip, dark cut edge, groove floor, and the shadow cast by the upper edge. */
+#maze #lip{stroke:#ffe6bb;stroke-width:58;transform:translateY(3px)}
+#maze #rim{stroke:#994801;stroke-width:54}
+#maze #wall-shade{stroke:#b5600e;stroke-width:48}
+#maze #floor{stroke:#d57e25;stroke-width:44;transform:translateY(4px)}
+#maze #origin{fill:#fff3dc;stroke:#994801;stroke-width:3}
+#maze #board span{
+  position:absolute;padding:2px 8px;border-radius:var(--radius-pill);
+  background:var(--cream);color:var(--bark);font:800 12px/1.15 var(--font-body);box-shadow:var(--ledge-sm);
+}
+#maze .start-label{left:1%;bottom:21%}
+#maze .nest-label{right:0;top:22%;max-width:none}
+/* Supplied foliage stays in front of the carved grooves; the beetle and labels stay above it. */
+.maze-frame>.maze-leaves{position:absolute;inset:0;width:100%;pointer-events:none;user-select:none;z-index:1}
+#maze #board span,#maze #insect{z-index:2}
+#insect{width:max(44px,11%)}
+#insect img{display:block;width:100%;pointer-events:none;user-select:none}
+#maze #directions{display:grid;grid-template-columns:repeat(3,58px);grid-template-areas:". up ." "left down right";gap:8px;justify-content:start;margin:8px 0}
+#maze #directions button{width:58px;height:52px;padding:0;font:400 24px/1 var(--font-display);background:var(--crimson);color:var(--white);box-shadow:var(--button-crimson-sm)}
+#maze #directions [data-dir=Up]{grid-area:up}
+#maze #directions [data-dir=Left]{grid-area:left}
+#maze #directions [data-dir=Down]{grid-area:down}
+#maze #directions [data-dir=Right]{grid-area:right}
+#maze #directions [aria-disabled=true]{background:var(--sand);color:var(--bark-soft);box-shadow:none}
+#maze #maze-status{text-align:left;margin:10px 0}
+
+/* ---------- Housing flaps: "Which Habitat Is a Home?" ----------
+   Visual base: the full flattened artwork/Which Habitat Is a Home_ Game Panel.png (1779x884), unchanged.
+   Each <article> is placed exactly over a painted flap (incl. hinges and shadow; y 268-794;
+   x 80-618 / 620-1154 / 1156-1700). Its transparent button is the hotspot; the swinging leaf (.cover)
+   is that same region of the panel, so the closed state is pixel-identical to the art.
+   Open: a ground-coloured mask hides the painted flap and the supplied V2 reveal sits on it, scaled
+   uniformly to the flap's width (hinge edge to right edge) and centred on the flap. */
+#housing .flap-board{
+  position:relative;display:block;padding:0;margin:6px auto 52px;
+  width:100%;max-width:clamp(min(100%,880px),calc((100dvh - 335px) * 2.0124),100%);aspect-ratio:1779/884;
+  border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;
+}
+#housing .flap-board>.panel-art{display:block;width:100%;height:100%;user-select:none;pointer-events:none}
+#housing .flap-board article{
+  position:absolute;top:30.317%;height:59.502%;padding:0;
+  border:0;border-radius:0;background:none;box-shadow:none;
+}
+#housing .flap-turbine{left:4.497%;width:30.242%}
+#housing .flap-chimney{left:34.851%;width:30.017%}
+#housing .flap-mesh{left:64.980%;width:30.579%}
+#housing .inside{position:absolute;inset:0;z-index:1;pointer-events:none}
+/* Covers only this flap's painted region, in the panel's own ground colour (#fdd171). */
+#housing .inside::before{content:"";position:absolute;inset:0;background:#fdd171}
+#housing .inside img{position:absolute;max-width:none;height:auto;user-select:none}
+#housing .flap{z-index:2;padding:0;min-height:0;background:transparent;box-shadow:none;border-radius:6%;color:var(--bark);perspective:1400px}
+#housing .flap::before,#housing .flap::after{content:none}
+#housing .cover{
+  pointer-events:none;inset:0;padding:0;border-radius:0;box-shadow:none;font-size:0;color:transparent;
+  background-image:url("/artwork/Which%20Habitat%20Is%20a%20Home_%20Game%20Panel.png");background-repeat:no-repeat;
+  transform-origin:left center;
+}
+#housing .flap-turbine .cover{background-size:330.669% 168.061%;background-position:6.446% 74.860%}
+#housing .flap-chimney .cover{background-size:333.146% 168.061%;background-position:49.799% 74.860%}
+#housing .flap-mesh .cover{background-size:327.022% 168.061%;background-position:93.603% 74.860%}
+#housing .flap[aria-expanded=true] .cover{transform:rotateY(-100deg)}
+@media(hover:hover) and (pointer:fine){#housing .flap:hover .cover{filter:brightness(1.04)}}
+#housing .flap:focus-visible{outline:3px solid var(--bark);outline-offset:2px;box-shadow:none}
+/* Status pills sit just below the board, under their flap (the board's bottom edge is 17.11% of a flap's height below it). */
+#housing .grip,#housing .visited{top:calc(117.11% + 10px);bottom:auto}
+#housing .grip{
+  right:4%;padding:8px 14px;border-radius:var(--radius-pill);
+  background:var(--sky);color:var(--white);font:400 16px/1 var(--font-display);box-shadow:var(--button-sky-sm);
+}
+#housing .visited{left:4%;top:calc(117.11% + 14px);padding:4px 10px;border-radius:var(--radius-pill);background:var(--cream);color:var(--sky-deep);font:800 13px/1.2 var(--font-body);box-shadow:var(--ledge-sm)}
+#housing .visited:empty{display:none}
+@media(max-width:700px){
+  #housing .flap-board{margin-bottom:64px}
+  #housing .grip{right:auto;left:50%;transform:translateX(-50%);padding:6px 10px;font-size:13px;white-space:nowrap}
+  #housing .visited{left:50%;transform:translateX(-50%);top:calc(117.11% + 40px);font-size:11px;padding:2px 8px}
+}
+
+/* ---------- Pull for Insects ---------- */
+.pull-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.pull-head .lead{margin:0 0 8px}
+#pull .pull-stage{
+  position:relative;container-type:inline-size;display:block;
+  width:min(100%,calc((100dvh - 480px) * 1.7778));min-width:min(100%,420px);
+  margin:4px auto 100px;padding:0;border:0;border-radius:0;background:none;overflow:visible;
+}
+#pull .rack::before,#pull .tether::before{content:none}
+.pull-bg{display:block;width:100%;user-select:none}
+#pull .tether{
+  position:absolute;left:calc(var(--at) * 1%);top:42.2%;width:19%;
+  height:calc(57.8% + 96px);margin-left:-9.5%;padding:0;background:none;display:block;border-radius:0;
+}
+#pull .tether .cord{top:0;left:calc(50% - 2px);width:4px;height:34px;background:#a9773f;border-radius:2px}
+#pull .model{
+  position:absolute;top:30px;left:0;right:0;margin-inline:auto;
+  width:min(100%,11cqw);height:auto;aspect-ratio:1;
+}
+#pull .model svg{display:none}
+#pull .model img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+#pull .ready .model{filter:drop-shadow(0 0 6px var(--sunshine))}
+.tether-info{position:absolute;left:0;right:0;bottom:0;display:grid;justify-items:center;gap:3px}
+.tether-info strong{font:400 18px/1 var(--font-display)}
+#pull .tether button{min-width:84px;min-height:var(--tap-min);padding:8px 16px;background:var(--sky);color:var(--white);box-shadow:var(--button-sky-sm)}
+#pull .tether span{min-height:1.3em;color:var(--sky-deep);font:800 13px/1.3 var(--font-body)}
+
+/* ---------- Bird inspection ---------- */
+.bird-grid{grid-template-columns:minmax(0,1fr) minmax(260px,1fr);align-items:center}
+.bird-figure{margin:0;aspect-ratio:1;display:grid;place-items:center;border-radius:var(--radius-panel);background:var(--fp-tint)}
+.bird-figure img{width:92%;height:92%;object-fit:contain;cursor:pointer;user-select:none}
+@media(prefers-reduced-motion:no-preference){
+  .bird-figure img{animation:pose .2s ease-out}
+  .bird-figure img.spread{animation-name:pose-b}
+  @keyframes pose{from{opacity:.4;transform:rotate(-2deg)}}
+  @keyframes pose-b{from{opacity:.4;transform:rotate(2deg)}}
+}
+#bird #bird-pose{margin:10px 0 0;color:var(--bark-soft)}
+
+/* ---------- Information arch ---------- */
+#arch .board-face{
+  margin-top:4px;padding:clamp(22px,3.4vw,40px) clamp(16px,3vw,36px) 26px;
+  background:var(--cream);border:10px solid var(--ember);
+  border-radius:260px 260px 26px 26px / 120px 120px 26px 26px;box-shadow:var(--ledge-xl);
+}
+#arch .board-face h1{font-size:clamp(30px,4vw,44px);color:var(--bark);text-align:center}
+#arch .shared{color:var(--bark-soft)}
+#arch .board-face{max-width:720px;margin:auto;text-align:center}
+#arch .board-face>p:not(.eyebrow){max-width:52ch;margin:16px auto}
+#arch #arch-promise{display:grid;margin:auto;gap:4px;background:var(--butter);border-radius:var(--radius-card)}
+#arch #arch-promise small{font:700 14px/1.2 var(--font-body)}
+#arch .qr{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:18px auto 0;
+  padding:12px 20px;border-radius:var(--radius-card);background:var(--leaf);color:var(--white);
+  box-shadow:0 5px 0 #0e5a31;text-align:left;
+}
+#arch .qr span{border:2px dashed var(--white);padding:10px 8px;border-radius:10px}
+#arch .qr small{font:800 14px/1.2 var(--font-body)}
+@media(max-width:700px){
+  .closeup{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px);border-radius:var(--radius-card);padding:12px 14px 20px}
+  .closeup>nav{top:-12px}
+  .closeup button{font-size:16px;padding:10px 14px}
+  .station-text h1{font-size:28px}
+  #pull .pull-stage{margin-bottom:96px}
+}
+
+#scene .hotspot{min-width:0;min-height:0;border-radius:12px}
+#scene .scene-hint{bottom:2px;font-size:12px;padding:4px 10px}
+
+.closeup{scroll-padding-top:82px}
+.closeup a{color:#155338;overflow-wrap:anywhere}
+.closeup :is(a,select):focus-visible{outline:3px solid var(--bark);outline-offset:2px}
+#food-match #puzzle{gap:14px clamp(10px,1.4vw,20px)}
+#delivery,.swoop{position:absolute;pointer-events:none;opacity:0;z-index:4}
+#delivery{top:0;right:12%;width:34%}
+.swoop{width:145%;max-width:none;left:-38%;top:4px}
+#housing .flap-board{container-type:inline-size}
+#housing .flap-board article .inside img{width:106%;left:-3%;top:-4%}
+/* Result + explanation sit in the reveal art's own blank cream panel (x 13–90%, y 57–92% of the flap). */
+#housing .inside p{
+  position:absolute;left:13%;right:10%;top:57%;bottom:8%;margin:0;
+  display:flex;flex-direction:column;justify-content:center;gap:.25em;text-align:center;
+  font:700 clamp(13px,1.45cqw,17px)/1.22 var(--font-body);color:var(--bark);
+}
+#housing .inside p strong{font:400 1.22em/1.05 var(--font-display);color:var(--sky)}
+#housing .flap-chimney .inside p strong,#housing .flap-chimney .verdict{color:var(--leaf)}
+#read-reveals{display:none}
+.spot{text-align:center}
+
+#bird-status{color:var(--crimson-deep);font-weight:900}
+#promise{margin:auto;width:min(1000px,calc(100vw - 32px))}
+.promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stacks{position:relative}
+.stacks img{display:block;width:100%}
+#promise .stacks button{position:absolute;top:36%;width:18%;height:42%;background:transparent;box-shadow:none;border-radius:8%;padding:0}
+#promise .stacks button:is(:hover,[aria-pressed=true]){box-shadow:inset 0 0 0 4px var(--leaf)}
+#choices,.preview{text-align:center}
+#choices button,.preview button{margin:4px;background:var(--cream);color:var(--bark);border:2px solid var(--leaf)}
+#choices button[aria-pressed=true],#promise #turn{color:white;background:var(--leaf)}
+.preview{background:white;border-radius:18px;padding:14px}
+#side{min-height:300px;margin-bottom:12px}
+#side>img{width:100%;height:245px;object-fit:contain}
+@media(max-width:860px){
+  #bird .bird-grid{grid-template-columns:minmax(0,1fr)}
+  .bird-figure{max-width:340px;width:100%;margin:auto}
+  .promise-grid{grid-template-columns:minmax(0,1fr)}
+  .preview{grid-row:1}
+  #side{min-height:0}
+  #side>img{height:20dvh}
+}
+@media(max-width:600px){
+  #food-match #puzzle{--size:68px;padding:10px}
+  #pull .tether{height:calc(57.8% + 130px)}
+  #pull .pull-stage{margin-bottom:130px}
+  /* Keep the cords on their hooks while spreading the touch alternatives. */
+  #pull .tether-info{width:30cqw;left:calc((var(--label-at) - var(--at) - 5.5) * 1cqw)}
+  #pull .tether:nth-of-type(1){--label-at:17}
+  #pull .tether:nth-of-type(2){--label-at:50}
+  #pull .tether:nth-of-type(3){--label-at:83}
+  #pull .model{width:clamp(44px,14cqw,76px)}
+  #pull .tether button{min-width:68px}
+  #arch .board-face{padding:28px 8px 14px;border-radius:50px 50px 20px 20px}
+  .closeup>nav button{padding:9px;font-size:14px}
+}
+@media print {
+  html.overlay-open,html.overlay-open body{overflow:visible}
+  #app>:not(#promise),#promise nav,#promise .promise-grid>div:first-child,#promise button,#save-status{display:none!important}
+  #promise{position:static;max-height:none;width:100%;box-shadow:none}
+  .promise-grid{display:block}
+
+}
+#housing{container-type:inline-size}
+.verdict{display:none;position:absolute;left:13%;right:10%;top:57%;bottom:8%;align-content:center;font:400 3.2cqw/1.05 var(--font-display);color:var(--sky);text-align:center}
+/* Below 880px of board the explanation cannot fit legibly in the flap: the result stays in the flap
+   and the explanation is listed directly under the board. */
+@container (max-width:879px) {
+  #housing .inside p{display:none}
+  #read-reveals{display:block}
+  .verdict{display:block}
+}
+/* Landscape and desktop: the whole artwork fits inside the viewport at its own ratio (no scrolling,
+   nothing cropped). Any spare edge shows a soft, blurred extension of the same artwork. Portrait
+   phones keep the approved sideways pan, where hotspots stay large enough to tap. */
+@media(min-aspect-ratio:5/4){
+  #scene{overflow:hidden}
+  /* Full-bleed cover: the artwork fills the window and crops evenly at the edges; hotspots scale with it. */
+  .scene-art{
+    position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;aspect-ratio:auto;
+    width:max(100vw,calc(100dvh * 1671 / 941));height:max(100dvh,calc(100vw * 941 / 1671));
+  }
+  .scene-hint{display:none}
+}
+@media(max-height:500px){
+  .scene-header #visit-reset{font-size:13px;min-height:32px;margin:2px;padding:6px}
+  .closeup>nav{padding-block:2px}
+}
+#side .resource{display:flex;align-items:center;justify-content:center;gap:12px}
+.resource canvas{width:68px;height:68px}
+#side .spot{margin-top:16px;padding-top:10px;border-top:1px solid var(--sand);font-size:14px}
+.spot h3{margin:0 0 8px}
+.spot figure{display:inline-block;vertical-align:top;width:48%;margin:0}
+.spot img{width:100%;height:88px;object-fit:contain}
+.spot small{display:block;margin-top:8px}
+
+/* The same promise panel can occupy the phone instead of the exhibit overlay. */
+.phone:has(>#promise)>:is(#mission,#return-physical){display:none!important}
+.phone>#promise{
+  position:relative;inset:auto;flex:none;width:100%!important;height:100%;max-height:none;
+  margin:0;box-shadow:none;border-radius:0;padding:0 14px max(20px,env(safe-area-inset-bottom));
+}
+.phone>#promise nav{top:0;padding-top:max(12px,env(safe-area-inset-top))}
+.phone>#promise h1{font-size:26px}
+.phone>#promise>p,.phone>#promise .stacks,.phone>#promise #print{display:none}
+.phone>#promise .promise-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.phone>#promise .preview{grid-row:2;padding:10px}
+.phone>#promise #side{min-height:0}
+.phone>#promise #side>img{height:22cqh}
+.phone>#promise #choices button{font-size:15px;padding:7px 12px;margin:3px}
+.phone>#promise #side p{margin-block:10px}
+
+/* ==========================================================================
+   Part 01 · Physical exhibition visual refinement
+   One cream sheet per station with a species-coloured top edge, pill eyebrows,
+   one shared success card, structured bird panels, the arch as a single
+   message + two actions, and the promise viewer as a physical card on a mat.
+   Tokens only; mechanics, ids and hit areas unchanged.
+   ========================================================================== */
+.closeup{border-top:8px solid var(--fp-accent,var(--ember))}
+#arch{border-top-color:var(--sunshine)}
+#promise{--fp-accent:var(--leaf);--fp-accent-deep:#0e5a31;--fp-tint:var(--butter)}
+.closeup .eyebrow{
+  display:inline-block;margin:0 0 8px;padding:6px 12px 5px;border-radius:var(--radius-pill);
+  background:var(--fp-tint,var(--blush));color:var(--fp-accent-deep,var(--ember-deep));letter-spacing:.1em;
+}
+.closeup .lead{font:var(--text-body);font-size:16px;color:var(--bark-soft)}
+#promise .close-btn{display:inline-flex;align-items:center;gap:6px;padding-left:12px}
+
+/* Shared success card: completion summaries read the same in every activity. */
+.closeup :is(#summary,#housing-summary,#maze-summary,#pull-summary){
+  position:relative;margin:12px 0;padding:14px 18px 14px 64px;border:3px solid var(--leaf);
+  border-radius:var(--radius-card);background:var(--cream);color:var(--bark);
+  box-shadow:var(--ledge-md);font:var(--text-body-strong);
+}
+.closeup :is(#summary,#housing-summary,#maze-summary,#pull-summary)::before{
+  content:"";position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;
+  background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;
+  box-shadow:0 0 0 3px var(--cream);
+}
+.closeup :is(#maze-summary,#pull-summary) h2{margin:2px 0 4px;font:var(--text-fact-title);font-size:20px;color:var(--leaf)}
+@media(prefers-reduced-motion:no-preference){
+  .closeup :is(#summary,#housing-summary,#maze-summary,#pull-summary):not([hidden]){animation:success-in .32s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes success-in{from{opacity:0;transform:translateY(8px) scale(.97)}}
+}
+
+/* Housing: title block and the optional guess share one row. */
+#housing .station-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+#housing .station-head>div{flex:1 1 440px}
+#housing .station-head h1{font-size:34px}
+#housing .station-head .lead{margin:0}
+#read-reveals p{margin:8px 0;padding:10px 14px;border-radius:var(--radius-row);background:var(--fp-tint);font:var(--text-body)}
+#read-reveals strong{color:var(--fp-accent)}
+.pull-head .eyebrow{margin-bottom:6px}
+/* Insect facts: visible on opening, one card per cord, left to right. */
+.pull-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px;padding:0;list-style:none}
+.pull-facts li{
+  position:relative;margin:0;padding:10px 14px;border-radius:var(--radius-box);
+  background:var(--fp-tint);color:var(--bark);font:var(--text-body-sm);
+}
+.pull-facts strong{display:block;margin-bottom:2px;font:var(--text-fact-title);color:var(--fp-accent)}
+.pull-facts li.caught{box-shadow:inset 0 0 0 3px var(--leaf)}
+.pull-facts li.caught::after{
+  content:"";position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;
+  background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat;
+  box-shadow:0 0 0 3px var(--cream);
+}
+@media(max-width:700px){.pull-facts{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* Desktop: a larger board with the three fact cards and the completion card beside it,
+   so completing the activity adds no height. Narrower: facts above the board, summary below. */
+#pull #pull-fact{margin:0;padding:0;min-height:0}
+.pull-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+.pull-side .pull-facts{grid-template-columns:minmax(0,1fr);margin:4px 0 0}
+#pull .pull-side #pull-summary{margin:12px 0 0}
+@media(min-width:601px){
+  #pull .pull-stage{width:min(100%,calc((100dvh - 345px) * 1.7778));margin:4px auto 86px}
+  #pull .tether{height:calc(57.8% + 82px)}
+}
+@media(max-width:959px){
+  .pull-layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .pull-side{display:contents}
+  .pull-side .pull-facts{order:-1;margin:0 0 10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){.pull-side .pull-facts{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Bird inspection: the model, then labelled facts and one action ---------- */
+#bird{width:min(1040px,calc(100vw - 32px))}
+@media(min-width:861px){#bird .bird-grid{grid-template-columns:minmax(0,.95fr) minmax(300px,1.05fr);align-items:start}}
+.bird-stage{position:sticky;top:64px;display:grid;gap:12px}
+.bird-figure{box-shadow:inset 0 -14px 0 rgba(74,37,17,.06)}
+.bird-pose-row{display:flex;align-items:center;gap:14px}
+#bird-wings{flex:none}
+#bird #bird-pose{margin:0;font:var(--text-body-sm);color:var(--bark-soft)}
+#bird .station-text h1{margin-bottom:10px}
+#bird #bird-status{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 16px;
+  font:var(--text-body-sm);color:var(--bark-soft);
+}
+#bird #bird-status strong{
+  padding:6px 12px;border-radius:var(--radius-pill);background:var(--fp-accent);color:var(--white);
+  font:var(--text-chip);line-height:1.2;
+}
+.bird-facts{display:grid;margin:0 0 16px}
+.bird-facts>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:10px 0;border-top:2px solid var(--sand)}
+.bird-facts>div:first-child{border-top:0;padding-top:0}
+.bird-facts dt{padding-top:1px;font:var(--text-fact-title);color:var(--fp-accent)}
+.bird-facts dd{margin:0;font:var(--text-body);color:var(--bark)}
+.bird-help{padding:14px 18px;border-radius:var(--radius-box);background:var(--fp-tint)}
+.bird-help h2{margin:0 0 4px;font:var(--text-fact-title);color:var(--fp-accent)}
+#bird .bird-help p{margin:0;font:var(--text-body);color:var(--bark)}
+@media(max-width:860px){
+  .bird-stage{position:static}
+  .bird-pose-row{justify-content:center;flex-wrap:wrap;text-align:center}
+}
+
+/* ---------- Information arch: one message, the renter-friendly line, two actions ---------- */
+#arch{width:min(980px,calc(100vw - 32px))}
+#arch .board-face{max-width:860px;padding:clamp(26px,3.4vw,40px) clamp(18px,3vw,40px) 30px}
+.arch-title{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;margin:2px 0 6px}
+.arch-bird{width:100%;max-width:150px;height:112px;object-fit:contain;user-select:none;pointer-events:none}
+.arch-bird--wood{justify-self:end}
+.arch-bird--swift{justify-self:start}
+#arch .board-face h1{margin:0;max-width:9em;text-wrap:balance;font-size:clamp(32px,4.4vw,48px);line-height:.98}
+#arch .board-face>.arch-need{max-width:54ch;margin:14px auto;font:var(--text-body);font-size:17px;color:var(--bark)}
+#arch .board-face>.shared{
+  display:inline-block;max-width:none;margin:2px auto 0;padding:10px 22px;border-radius:var(--radius-pill);
+  background:var(--butter);color:var(--bark);font:400 21px/1.15 var(--font-display);
+}
+.arch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+#arch .arch-actions button{
+  display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;
+  column-gap:14px;row-gap:3px;margin:0;min-height:96px;padding:14px 18px;text-align:left;border-radius:var(--radius-card);
+}
+#arch .arch-actions strong{align-self:end;font:400 22px/1.05 var(--font-display)}
+#arch .arch-actions small{align-self:start;font:var(--text-caption)}
+.arch-icon{grid-row:span 2;display:grid;place-items:center;width:64px;height:64px;border-radius:var(--radius-tile);overflow:hidden}
+#arch #arch-promise{background:var(--butter);color:var(--bark);box-shadow:inset 0 0 0 2px var(--sand),var(--ledge-md)}
+#arch #arch-promise small{color:var(--bark-soft)}
+#arch-promise .arch-icon{background:var(--cream)}
+#arch-promise .arch-icon img{width:86%;height:86%;object-fit:contain}
+#arch .qr{box-shadow:0 5px 0 #0e5a31}
+/* The same illustrated, non-working QR painted on the master artwork (see drawSymbol in promises.js). */
+#arch .qr .arch-icon{
+  width:52px;height:52px;margin:6px;padding:0;border:0;border-radius:4px;box-shadow:0 0 0 6px var(--cream);
+  background:var(--cream) url("/artwork/v2/V2_B02_01_exhibition-v2-base.png") 41.36% 95% / 2222.2% 1265.8% no-repeat;
+}
+@media(hover:hover) and (pointer:fine){#arch .arch-actions button:hover{filter:brightness(1.03)}}
+#arch .arch-actions button:enabled:active{transform:translateY(3px);box-shadow:none}
+@media(max-width:700px){
+  .arch-actions{grid-template-columns:minmax(0,1fr)}
+  .arch-bird{height:72px}
+  #arch .board-face>.shared{font-size:18px;padding:8px 16px}
+}
+@media(max-width:480px){.arch-title{grid-template-columns:minmax(0,1fr)}.arch-bird{display:none}}
+
+/* ---------- Pick Your Promise: choose on the station, read the card on its mat ---------- */
+#promise{width:min(1080px,calc(100vw - 32px))}
+#promise h1{font-size:40px}
+#promise .lead{margin:0 0 14px}
+#promise .promise-grid{grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:24px;align-items:start}
+#promise .stacks button:focus-visible{outline:3px solid var(--bark);outline-offset:2px}
+#promise .stacks button:is(:hover,[aria-pressed=true]){box-shadow:inset 0 0 0 4px var(--leaf),0 0 0 3px var(--cream)}
+#promise #choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;margin-top:14px}
+#promise #choices button{
+  position:relative;margin:0;border:0;background:var(--cream);color:var(--bark);font-size:17px;
+  box-shadow:inset 0 0 0 2px var(--sand),var(--ledge-sm);
+}
+#promise #choices button[aria-pressed=true]{background:var(--cream);color:var(--leaf);box-shadow:inset 0 0 0 4px var(--leaf),var(--ledge-sm)}
+#promise #choices button[aria-pressed=true]::after{
+  content:"";position:absolute;top:-9px;right:-7px;width:24px;height:24px;border-radius:50%;
+  background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat;
+  box-shadow:0 0 0 3px var(--cream);
+}
+#promise .preview{padding:16px;border-radius:var(--radius-panel);background:var(--sunshine);text-align:left}
+#promise #side{
+  display:flex;flex-direction:column;min-height:500px;margin:0 0 14px;padding:18px 20px 16px;
+  border-radius:var(--radius-card);background:var(--cream);box-shadow:var(--ledge-lg);
+}
+#side h2{margin:0 0 12px;font:400 28px/1.05 var(--font-display);color:var(--leaf);text-align:center}
+#side .card-art{flex:1;display:grid;place-items:center;min-height:0;padding:12px;border-radius:var(--radius-art);background:var(--butter)}
+#promise #side .card-art img{display:block;width:100%;height:100%;max-height:340px;object-fit:contain}
+#side .card-flip-hint{margin:12px 0 0;text-align:center;font:var(--text-meta);color:var(--bark-soft)}
+#side .card-label{margin:0 0 3px;font:var(--text-eyebrow);letter-spacing:.1em;text-transform:uppercase;color:var(--ember-deep)}
+#side .card-action{margin:0 0 14px;font:var(--text-lead);font-size:19px;color:var(--bark)}
+#side .card-fact{margin:0 0 14px;font:var(--text-body);color:var(--bark-soft)}
+#side .resource{
+  justify-content:flex-start;gap:14px;padding:10px 14px;border-radius:var(--radius-thumb);
+  background:var(--white);box-shadow:inset 0 0 0 2px var(--sand);
+}
+#side .resource strong{display:block;font:var(--text-option-title)}
+#side .resource small{font:var(--text-caption);color:var(--bark-soft)}
+#side .resource canvas{flex:none;width:64px;height:64px;border-radius:4px}
+#side .spot{margin-top:auto;padding-top:12px;border-top:2px dashed var(--sand);text-align:center}
+#side .resource+.spot{margin-top:16px}
+#side .spot h3{margin:0 0 8px;font:400 16px/1.1 var(--font-display);color:var(--bark-soft)}
+#side .spot figure{width:calc(50% - 6px);margin:0 2px}
+#side .spot img{height:84px}
+#side .spot figcaption{font:var(--text-caption);color:var(--bark)}
+#side .spot small{margin-top:6px;font:700 12px/1.3 var(--font-body);color:var(--bark-soft)}
+#promise .card-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#promise .card-tools button{margin:0;border:0;padding:10px 15px;font-size:16px}
+#promise #turn{background:var(--leaf);color:var(--white);box-shadow:0 4px 0 #0e5a31}
+#promise :is(#save,#print){background:var(--cream);color:var(--bark);box-shadow:inset 0 0 0 2px var(--sand),var(--ledge-sm)}
+#promise .card-tools button:enabled:active{transform:translateY(3px);box-shadow:none}
+#promise #save-status{margin:10px 0 0;text-align:center;font:var(--text-body-sm)}
+#promise #save-status:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+  #side{animation:.32s cubic-bezier(.2,.8,.3,1.05) both}
+  #side.is-front{animation-name:card-turn-a}
+  #side.is-back{animation-name:card-turn-b}
+  @keyframes card-turn-a{from{opacity:.25;transform:perspective(1200px) rotateY(-60deg)}}
+  @keyframes card-turn-b{from{opacity:.25;transform:perspective(1200px) rotateY(60deg)}}
+}
+@media(max-width:860px){
+  #promise .promise-grid{grid-template-columns:minmax(0,1fr)}
+  #promise #side{min-height:0}
+  #promise #side .card-art img{height:24dvh}
+}
+/* The shared viewer inside the phone keeps its existing compact layout. */
+.phone>#promise{border-top:0}
+.phone>#promise .preview{padding:10px;border-radius:var(--radius-card)}
+.phone>#promise #side{min-height:0;padding:14px 16px}
+.phone>#promise #side .card-art img{height:22cqh}
+@media print{
+  #promise .preview{background:none;padding:0}
+  #promise #side{min-height:0;box-shadow:none;border:2px solid var(--sand);animation:none}
+}
+
+/* Housing: the completion card takes the header's right side, so finishing adds no height. */
+#housing .housing-done{flex:0 1 400px}
+#housing .housing-done #housing-summary{margin:0;font:var(--text-body-sm);font-weight:800}
+/* Promise viewer on shorter desktop screens: tighter header and card so the back fits without scrolling. */
+@media(max-height:860px) and (min-width:861px){
+  #promise h1{font-size:34px;margin-bottom:2px}
+  #promise .lead{margin-bottom:8px}
+  #promise .eyebrow{margin-bottom:4px}
+  #promise .preview{padding:12px}
+  #promise #side{min-height:0;padding:14px 18px 12px;margin-bottom:10px}
+  #side h2{font-size:24px;margin-bottom:8px}
+  #side .card-action{font-size:17px;margin-bottom:10px}
+  #side .card-fact{margin-bottom:10px}
+  #side .resource{padding:8px 12px}
+  #side .resource canvas{width:56px;height:56px}
+  #side .resource+.spot{margin-top:10px}
+  #side .spot{padding-top:8px}
+  #side .spot img{height:60px}
+  #promise #side .card-art img{max-height:300px}
+}
+#housing .housing-done:has(>[hidden]){flex-basis:0}
+/* Pull side column on shorter desktop screens: a little wider and tighter so the completion card fits beside the board. */
+@media(min-width:960px) and (max-height:860px){
+  .pull-layout{grid-template-columns:minmax(0,1fr) 300px}
+  .pull-side .pull-facts{gap:8px}
+  .pull-facts li{padding:8px 12px;font-size:13px;line-height:1.35}
+  #pull .pull-side #pull-summary{margin-top:10px;padding:10px 14px 10px 58px;font:var(--text-body-sm);font-weight:800}
+  #pull .pull-side #pull-summary::before{left:12px;top:12px}
+}
+
+/* Refinement 3 · Permanent exhibit explanations (no completion pop-ups). */
+.closeup .station-why{
+  margin:0 0 12px;padding:10px 14px;border-left:5px solid var(--fp-accent,var(--leaf));
+  border-radius:0 var(--radius-sm,10px) var(--radius-sm,10px) 0;background:var(--fp-tint,var(--blush));
+  color:var(--bark);font:var(--text-body-sm);font-weight:700;max-width:62ch;
+}
+#housing .station-head .station-why{margin:10px 0 0}
+.pull-head .station-why{flex-basis:100%;margin:0 0 8px}
+/* Housing: the explanation takes the header's right side (where the completion card was), so it adds no height. */
+#housing .station-head>.station-why{flex:0 1 400px;margin:0;align-self:center}
+@media(max-width:860px){#housing .station-head>.station-why{flex-basis:100%}}
+/* Which Habitat: the text box matches the reveal art's cream panel (clear of the hinges and the
+   yellow border) with its own padding; type scales with the board so all three texts fit. */
+#housing .inside p{
+  left:20%;right:9%;top:58%;bottom:10%;padding:.35em .5em;box-sizing:border-box;gap:.2em;
+  font-size:clamp(11.5px,1.36cqw,16px);line-height:1.2;overflow-wrap:break-word;hyphens:auto;
+}
+#housing .inside p strong{font-size:1.15em}
+/* Pull for Insects: the fact cards are centred on the illustrated board. The side column spans the
+   board row; its padding matches the board's own margins (4px above, 86px of cord space below). */
+@media(min-width:960px){
+  .pull-side{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:4px 0 86px;box-sizing:border-box}
+  .pull-side .pull-facts{margin:0}
+}
+/* Which Habitat: each text box is the exact cream panel of its own reveal art (measured from the
+   artwork), with the same padding on every side, so heading and copy centre on that panel. */
+#housing .inside p{padding:.8em;align-items:center;justify-content:center}
+#housing .flap-turbine .inside p{left:18.1%;right:13.7%;top:55.6%;bottom:5.9%}
+#housing .flap-chimney .inside p{left:15.8%;right:7.9%;top:54%;bottom:6.6%}
+#housing .flap-mesh .inside p{left:13.1%;right:10.7%;top:55.2%;bottom:4.8%}

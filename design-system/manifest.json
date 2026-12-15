@@ -1,0 +1,530 @@
+{
+  "manifestVersion": 3,
+  "name": "Flight Plan",
+  "namespace": "FlightPlan",
+  "files": [
+    "assets/Backgrounds/README.md",
+    "assets/Banners/README.md",
+    "assets/Birds/README.md",
+    "assets/Exhibit/README.md",
+    "assets/Icons/README.md",
+    "components/AlertCard/README.md",
+    "components/Button/README.md",
+    "components/Chip/README.md",
+    "components/ChoiceCard/README.md",
+    "components/FactBox/README.md",
+    "components/HintBubble/README.md",
+    "components/IconButton/README.md",
+    "components/IntroSheet/README.md",
+    "components/MissionCard/README.md",
+    "components/QuestionCard/README.md",
+    "components/ResultDialog/README.md",
+    "components/SpeechBubble/README.md",
+    "components/StepList/README.md",
+    "components/TopBar/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "AlertCard",
+      "group": "Feedback",
+      "summary": "The card that introduces a mission's third challenge: a real threat to the bird, an illustration of it, and two facts that set up the choice."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "The pill button that moves a player to the next screen; every screen has exactly one, pinned 40px (space-40) above the bottom edge."
+    },
+    {
+      "name": "Chip",
+      "group": "Content",
+      "summary": "Small capitalised pill labels that name what kind of screen this is."
+    },
+    {
+      "name": "ChoiceCard",
+      "group": "Cards",
+      "summary": "One answer in a challenge: a tappable card with a picture, a name and a short description."
+    },
+    {
+      "name": "FactBox",
+      "group": "Cards",
+      "summary": "A tinted box that teaches one true fact about the bird, with a small picture of it."
+    },
+    {
+      "name": "HintBubble",
+      "group": "Feedback",
+      "summary": "A dark note that appears under the choices when a wrong pick has no retry screen, nudging the player toward the right answer."
+    },
+    {
+      "name": "IconButton",
+      "group": "Actions",
+      "summary": "The round 44px back button that sits at the top left of every screen after the welcome."
+    },
+    {
+      "name": "IntroSheet",
+      "group": "Content",
+      "summary": "The first screen of a mission: the bird in a big disc over its scene, and a cream sheet that introduces it and lists the challenges."
+    },
+    {
+      "name": "MissionCard",
+      "group": "Cards",
+      "summary": "The card a player taps to pick a bird's mission on the mission picker; one per bird, stacked with a 16px gap."
+    },
+    {
+      "name": "QuestionCard",
+      "group": "Cards",
+      "summary": "The cream card at the top of a choice screen that asks the challenge's question and says how to answer."
+    },
+    {
+      "name": "ResultDialog",
+      "group": "Feedback",
+      "summary": "The celebration card after a challenge: a green check badge, a headline, what the player did, one bird fact, and the button to the next challenge."
+    },
+    {
+      "name": "SpeechBubble",
+      "group": "Feedback",
+      "summary": "A cream speech bubble that lets a bird talk to the player, used on the welcome screen."
+    },
+    {
+      "name": "StepList",
+      "group": "Content",
+      "summary": "The mission's three challenges as a numbered list, with the next one filled in the accent."
+    },
+    {
+      "name": "TopBar",
+      "group": "Navigation",
+      "summary": "The bar across the top of every mission screen: a back button and a cream pill showing where the player is in the mission's three challenges."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Backgrounds",
+      "order": [
+        "cover.jpg",
+        "bg-welcome.jpg",
+        "bg-woodland.jpg",
+        "bg-construction.jpg",
+        "bg-dusk.jpg",
+        "bg-rooftops.jpg",
+        "bg-fields.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Backgrounds/cover.jpg",
+          "id": "19f88ea99c2a622103d7163f4d02c84e"
+        },
+        {
+          "path": "assets/Backgrounds/bg-welcome.jpg",
+          "id": "454a8bf178432d88c23297bd1e0ac543"
+        },
+        {
+          "path": "assets/Backgrounds/bg-woodland.jpg",
+          "id": "b852318b72b0c64db1aa7e49e7070485"
+        },
+        {
+          "path": "assets/Backgrounds/bg-construction.jpg",
+          "id": "a85947bff0d0cedc90bb55b7c4ed5ec3"
+        },
+        {
+          "path": "assets/Backgrounds/bg-dusk.jpg",
+          "id": "0272c47e2b68e5efb49d6a11828eca1e"
+        },
+        {
+          "path": "assets/Backgrounds/bg-rooftops.jpg",
+          "id": "0186964979be3b8845102fb92993cec5"
+        },
+        {
+          "path": "assets/Backgrounds/bg-fields.jpg",
+          "id": "9fa14e9c35de296a80f980fcb82109f1"
+        }
+      ]
+    },
+    {
+      "name": "Birds",
+      "order": [
+        "hero-wood.jpg",
+        "hero-swift.jpg",
+        "pt-wood.jpg",
+        "pt-swift.jpg",
+        "m2-wood.jpg",
+        "m2-swift.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Birds/hero-wood.jpg",
+          "id": "5f980320b78cb1b9509b04b751347a3e"
+        },
+        {
+          "path": "assets/Birds/hero-swift.jpg",
+          "id": "09a4c9f6d9f02cc8d56f968a6d5155d4"
+        },
+        {
+          "path": "assets/Birds/pt-wood.jpg",
+          "id": "23aac1054bb95891c80a29f18af400af"
+        },
+        {
+          "path": "assets/Birds/pt-swift.jpg",
+          "id": "bbbef24dacb0b4be5a58663f5ebb7465"
+        },
+        {
+          "path": "assets/Birds/m2-wood.jpg",
+          "id": "8e80d90a31de626de0c66d2c85027906"
+        },
+        {
+          "path": "assets/Birds/m2-swift.jpg",
+          "id": "b803bf60790c4f6b819f6a97852d2f56"
+        }
+      ]
+    },
+    {
+      "name": "Icons",
+      "tile": "s",
+      "order": [
+        "tree-young.jpg",
+        "tree-dead.jpg",
+        "tree-pines.jpg",
+        "nest-capped.jpg",
+        "nest-open.jpg",
+        "nest-flue.jpg",
+        "wt-clear.jpg",
+        "wt-wild.jpg",
+        "wt-remove.jpg",
+        "st-spray.jpg",
+        "st-cap.jpg",
+        "st-flowers.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Icons/tree-young.jpg",
+          "id": "4724c5919408e3d1e7f8b82c25a01609"
+        },
+        {
+          "path": "assets/Icons/tree-dead.jpg",
+          "id": "8931aa225563e0e9d5e13a33ce9dd066"
+        },
+        {
+          "path": "assets/Icons/tree-pines.jpg",
+          "id": "6c7ca6570deaf65970d3849f996110a4"
+        },
+        {
+          "path": "assets/Icons/nest-capped.jpg",
+          "id": "e114d6eed27d4cc1bbd24615da4fd71b"
+        },
+        {
+          "path": "assets/Icons/nest-open.jpg",
+          "id": "3e10c987e2395a0900b7f4205860874a"
+        },
+        {
+          "path": "assets/Icons/nest-flue.jpg",
+          "id": "51152c242e0c84bab6479c7f9b822e18"
+        },
+        {
+          "path": "assets/Icons/wt-clear.jpg",
+          "id": "76381fcad3654400eb39ad7d82416e8b"
+        },
+        {
+          "path": "assets/Icons/wt-wild.jpg",
+          "id": "181ac606f8a7613e2c39ec44edf05632"
+        },
+        {
+          "path": "assets/Icons/wt-remove.jpg",
+          "id": "ccb0d5f8a91fe923c0b20e65b2102a8b"
+        },
+        {
+          "path": "assets/Icons/st-spray.jpg",
+          "id": "e54b85548e33653a046931c77cdc9273"
+        },
+        {
+          "path": "assets/Icons/st-cap.jpg",
+          "id": "b21aa0e0c4b55debaef6ac23a65f767b"
+        },
+        {
+          "path": "assets/Icons/st-flowers.jpg",
+          "id": "4d585aba38cd83691b767b6d53066959"
+        }
+      ]
+    },
+    {
+      "name": "Banners",
+      "order": [
+        "banner-bulldozer.jpg",
+        "banner-sprayer.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Banners/banner-bulldozer.jpg",
+          "id": "90234dad570ffac9c7f231e16a9c63af"
+        },
+        {
+          "path": "assets/Banners/banner-sprayer.jpg",
+          "id": "b632a111ed2ef5e51c83fd9cf13f3a72"
+        }
+      ]
+    },
+    {
+      "name": "Exhibit",
+      "tile": "s",
+      "order": [
+        "flap-tree-closed.jpg",
+        "flap-tree-open.jpg",
+        "flap-chimney-open.jpg",
+        "maze.jpg",
+        "ins-moth.png",
+        "ins-fly.png",
+        "ins-beetle.png",
+        "ins-gnat.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Exhibit/flap-tree-closed.jpg",
+          "id": "4d3c572abd240e158d0cbb9294ecfc44"
+        },
+        {
+          "path": "assets/Exhibit/flap-tree-open.jpg",
+          "id": "3097433718165de8658f4111d44ccf10"
+        },
+        {
+          "path": "assets/Exhibit/flap-chimney-open.jpg",
+          "id": "de853138ceb3319019c63a25847c626e"
+        },
+        {
+          "path": "assets/Exhibit/maze.jpg",
+          "id": "6c4a9259dde8e104a4690f9fa5c32493"
+        },
+        {
+          "path": "assets/Exhibit/ins-moth.png",
+          "id": "d7dad4f59bf04b9efff287c2349835a4"
+        },
+        {
+          "path": "assets/Exhibit/ins-fly.png",
+          "id": "2a10191ef98c198dcfe5e4ed20f6d69e"
+        },
+        {
+          "path": "assets/Exhibit/ins-beetle.png",
+          "id": "96b4cff96e21f8fa1cf587658ffaa12c"
+        },
+        {
+          "path": "assets/Exhibit/ins-gnat.png",
+          "id": "ce256682c8dfb7bb30f2250c0294f0db"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Backgrounds/bg-construction.jpg": {
+        "store": "blob",
+        "id": "a85947bff0d0cedc90bb55b7c4ed5ec3",
+        "bytes": 82622,
+        "type": "image/jpeg"
+      },
+      "assets/Backgrounds/bg-dusk.jpg": {
+        "store": "blob",
+        "id": "0272c47e2b68e5efb49d6a11828eca1e",
+        "bytes": 81176,
+        "type": "image/jpeg"
+      },
+      "assets/Backgrounds/bg-fields.jpg": {
+        "store": "blob",
+        "id": "9fa14e9c35de296a80f980fcb82109f1",
+        "bytes": 71039,
+        "type": "image/jpeg"
+      },
+      "assets/Backgrounds/bg-rooftops.jpg": {
+        "store": "blob",
+        "id": "0186964979be3b8845102fb92993cec5",
+        "bytes": 61723,
+        "type": "image/jpeg"
+      },
+      "assets/Backgrounds/bg-welcome.jpg": {
+        "store": "blob",
+        "id": "454a8bf178432d88c23297bd1e0ac543",
+        "bytes": 63114,
+        "type": "image/jpeg"
+      },
+      "assets/Backgrounds/bg-woodland.jpg": {
+        "store": "blob",
+        "id": "b852318b72b0c64db1aa7e49e7070485",
+        "bytes": 59580,
+        "type": "image/jpeg"
+      },
+      "assets/Backgrounds/cover.jpg": {
+        "store": "blob",
+        "id": "19f88ea99c2a622103d7163f4d02c84e",
+        "bytes": 82639,
+        "type": "image/jpeg"
+      },
+      "assets/Banners/banner-bulldozer.jpg": {
+        "store": "blob",
+        "id": "90234dad570ffac9c7f231e16a9c63af",
+        "bytes": 27743,
+        "type": "image/jpeg"
+      },
+      "assets/Banners/banner-sprayer.jpg": {
+        "store": "blob",
+        "id": "b632a111ed2ef5e51c83fd9cf13f3a72",
+        "bytes": 30304,
+        "type": "image/jpeg"
+      },
+      "assets/Birds/hero-swift.jpg": {
+        "store": "blob",
+        "id": "09a4c9f6d9f02cc8d56f968a6d5155d4",
+        "bytes": 25328,
+        "type": "image/jpeg"
+      },
+      "assets/Birds/hero-wood.jpg": {
+        "store": "blob",
+        "id": "5f980320b78cb1b9509b04b751347a3e",
+        "bytes": 30828,
+        "type": "image/jpeg"
+      },
+      "assets/Birds/m2-swift.jpg": {
+        "store": "blob",
+        "id": "b803bf60790c4f6b819f6a97852d2f56",
+        "bytes": 12111,
+        "type": "image/jpeg"
+      },
+      "assets/Birds/m2-wood.jpg": {
+        "store": "blob",
+        "id": "8e80d90a31de626de0c66d2c85027906",
+        "bytes": 12397,
+        "type": "image/jpeg"
+      },
+      "assets/Birds/pt-swift.jpg": {
+        "store": "blob",
+        "id": "bbbef24dacb0b4be5a58663f5ebb7465",
+        "bytes": 6552,
+        "type": "image/jpeg"
+      },
+      "assets/Birds/pt-wood.jpg": {
+        "store": "blob",
+        "id": "23aac1054bb95891c80a29f18af400af",
+        "bytes": 6106,
+        "type": "image/jpeg"
+      },
+      "assets/Exhibit/flap-chimney-open.jpg": {
+        "store": "blob",
+        "id": "de853138ceb3319019c63a25847c626e",
+        "bytes": 19394,
+        "type": "image/jpeg"
+      },
+      "assets/Exhibit/flap-tree-closed.jpg": {
+        "store": "blob",
+        "id": "4d3c572abd240e158d0cbb9294ecfc44",
+        "bytes": 15456,
+        "type": "image/jpeg"
+      },
+      "assets/Exhibit/flap-tree-open.jpg": {
+        "store": "blob",
+        "id": "3097433718165de8658f4111d44ccf10",
+        "bytes": 13629,
+        "type": "image/jpeg"
+      },
+      "assets/Exhibit/ins-beetle.png": {
+        "store": "blob",
+        "id": "96b4cff96e21f8fa1cf587658ffaa12c",
+        "bytes": 47728,
+        "type": "image/png"
+      },
+      "assets/Exhibit/ins-fly.png": {
+        "store": "blob",
+        "id": "2a10191ef98c198dcfe5e4ed20f6d69e",
+        "bytes": 32551,
+        "type": "image/png"
+      },
+      "assets/Exhibit/ins-gnat.png": {
+        "store": "blob",
+        "id": "ce256682c8dfb7bb30f2250c0294f0db",
+        "bytes": 28759,
+        "type": "image/png"
+      },
+      "assets/Exhibit/ins-moth.png": {
+        "store": "blob",
+        "id": "d7dad4f59bf04b9efff287c2349835a4",
+        "bytes": 33271,
+        "type": "image/png"
+      },
+      "assets/Exhibit/maze.jpg": {
+        "store": "blob",
+        "id": "6c4a9259dde8e104a4690f9fa5c32493",
+        "bytes": 57284,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/nest-capped.jpg": {
+        "store": "blob",
+        "id": "e114d6eed27d4cc1bbd24615da4fd71b",
+        "bytes": 6937,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/nest-flue.jpg": {
+        "store": "blob",
+        "id": "51152c242e0c84bab6479c7f9b822e18",
+        "bytes": 6985,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/nest-open.jpg": {
+        "store": "blob",
+        "id": "3e10c987e2395a0900b7f4205860874a",
+        "bytes": 5774,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/st-cap.jpg": {
+        "store": "blob",
+        "id": "b21aa0e0c4b55debaef6ac23a65f767b",
+        "bytes": 5600,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/st-flowers.jpg": {
+        "store": "blob",
+        "id": "4d585aba38cd83691b767b6d53066959",
+        "bytes": 6729,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/st-spray.jpg": {
+        "store": "blob",
+        "id": "e54b85548e33653a046931c77cdc9273",
+        "bytes": 9971,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/tree-dead.jpg": {
+        "store": "blob",
+        "id": "8931aa225563e0e9d5e13a33ce9dd066",
+        "bytes": 9486,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/tree-pines.jpg": {
+        "store": "blob",
+        "id": "6c7ca6570deaf65970d3849f996110a4",
+        "bytes": 6330,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/tree-young.jpg": {
+        "store": "blob",
+        "id": "4724c5919408e3d1e7f8b82c25a01609",
+        "bytes": 7042,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/wt-clear.jpg": {
+        "store": "blob",
+        "id": "76381fcad3654400eb39ad7d82416e8b",
+        "bytes": 5639,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/wt-remove.jpg": {
+        "store": "blob",
+        "id": "ccb0d5f8a91fe923c0b20e65b2102a8b",
+        "bytes": 8050,
+        "type": "image/jpeg"
+      },
+      "assets/Icons/wt-wild.jpg": {
+        "store": "blob",
+        "id": "181ac606f8a7613e2c39ec44edf05632",
+        "bytes": 7351,
+        "type": "image/jpeg"
+      }
+    },
+    "blobBytesUsed": 987228
+  }
+}

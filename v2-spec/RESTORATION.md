@@ -1,0 +1,76 @@
+# Asset restoration completed
+
+Restored 69 preview files from the original full development kit, byte-for-byte, at their existing paths. Verified all 17 already-original manifest files unchanged. Both supplied photo WebPs are byte-identical to user uploads. All 42 V2 illustration paths remain available. The original Codex source, scripts, tests and index are unchanged. The main artwork remains its actual original 1671 × 941 pixels (not 4K).
+
+All old preview dimensions in PROXY_ASSET_MANIFEST.csv are historical. Do not run the restoration again. Inspect image-relative alignment after replacing the previews. No image regeneration or destructive cropping.
+
+## Restored files
+- artwork/Ascending Chimney Swift Illustration-2.png
+- artwork/B02_F02_beetle-left-master.png
+- artwork/B02_F02_beetle-right-master.png
+- artwork/B02_F02_beetle-whole-master.png.png
+- artwork/B02_F03_acorn-left-master.png
+- artwork/B02_F03_acorn-right-master.png
+- artwork/B02_F03_acorn-whole-master.png
+- artwork/B02_F04_berries-left-master.png
+- artwork/B02_F04_berries-right-master.png
+- artwork/B02_F04_berries-whole-master.png
+- artwork/B04_H03_turbine-vent-reveal.png
+- artwork/B04_H05_open-chimney-reveal.png
+- artwork/B04_H07_mesh-covered-vent-reveal.png
+- artwork/B05_I01_pull-insects-background.png
+- artwork/B05_I02_moth.png
+- artwork/B05_I03_fly.png
+- artwork/B05_I04_gnat.png
+- artwork/B06_W01_woodpecker-perched.png
+- artwork/B06_W02_woodpecker-flying.png
+- artwork/B06_W03_woodpecker-on-trunk.png
+- artwork/B06_W04_woodpecker-in-cavity.png
+- artwork/Chimney Swift in Flight-3.png
+- artwork/Chimney Swift in Flight-4.png
+- artwork/Match the Food Puzzle Board.png
+- artwork/Red-Headed Woodpecker Clinging Pose-6.png
+- artwork/Red-Headed Woodpecker Portrait-5.png
+- artwork/Swift in Flight Sticker-1.png
+- artwork/aligned-food-preview.jpg
+- artwork/v2/V2_B01_01_swift-glide.png
+- artwork/v2/V2_B01_02_swift-upstroke.png
+- artwork/v2/V2_B01_03_swift-downstroke.png
+- artwork/v2/V2_B01_04_swift-swoop-catch.png
+- artwork/v2/V2_B01_05_swift-wall-cling.png
+- artwork/v2/V2_B01_06_woodpecker-food-delivery.png
+- artwork/v2/V2_B02_02_bread-distractor.png
+- artwork/v2/V2_B02_03_woodpecker-cavity-chicks.png
+- artwork/v2/V2_B02_04_flap-turbine-reveal.png
+- artwork/v2/V2_B02_05_flap-open-chimney-reveal.png
+- artwork/v2/V2_B02_06_flap-mesh-reveal.png
+- artwork/v2/V2_B03_01_promise-plant-for-insects.png
+- artwork/v2/V2_B03_02_promise-skip-the-spray.png
+- artwork/v2/V2_B03_03_promise-report-a-sighting.png
+- artwork/v2/V2_B03_04_promise-speak-for-trees.png
+- artwork/v2/V2_B03_05_promise-protect-nesting-spaces.png
+- artwork/v2/V2_B03_06_promise-station-closeup.png
+- artwork/v2/V2_B04_01_woodland-restoration-base.png
+- artwork/v2/V2_B04_02_woodland-restoration-future.png
+- artwork/v2/V2_B04_03_woodland-native-berry-shrub.png
+- artwork/v2/V2_B04_04_woodland-oak-sapling.png
+- artwork/v2/V2_B04_05_woodland-paving-choice.png
+- artwork/v2/V2_B04_06_woodland-gravel-choice.png
+- artwork/v2/V2_B05_01_tree-healthy-mature.png
+- artwork/v2/V2_B05_02_tree-safe-standing-dead.png
+- artwork/v2/V2_B05_03_tree-unstable-near-path.png
+- artwork/v2/V2_B05_04_development-original-plan.png
+- artwork/v2/V2_B05_05_development-partial-plan.png
+- artwork/v2/V2_B05_06_development-habitat-plan.png
+- artwork/v2/V2_B06_01_chimney-exterior.png
+- artwork/v2/V2_B06_02_chimney-interior-cutaway.png
+- artwork/v2/V2_B06_03_chimney-blocking-cap.png
+- artwork/v2/V2_B06_04_balcony-base.png
+- artwork/v2/V2_B06_05_community-garden-base.png
+- artwork/v2/V2_B06_06_garden-sprayer.png
+- artwork/v2/V2_B07_01_balcony-empty-pot.png
+- artwork/v2/V2_B07_02_balcony-early-columbine.png
+- artwork/v2/V2_B07_03_balcony-mid-bergamot.png
+- artwork/v2/V2_B07_04_balcony-late-aster.png
+- artwork/v2/V2_B07_05_balcony-native-grass.png
+- artwork/v2/V2_B07_06_balcony-artificial-flowers.png

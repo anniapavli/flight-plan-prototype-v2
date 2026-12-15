@@ -1,0 +1,36 @@
+# Allow-list: the website, its design system, build/test scripts, documentation and the Pages workflow.
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/README_START_HERE.md
+!/v2-spec/
+!/index.html
+!/package.json
+!/src/
+!/tests/
+!/scripts/
+!/artwork/
+!/design-system/
+
+# Temporary QA scripts
+/scripts/audit*.cjs
+/scripts/refinement.cjs
+
+# Supplied artwork the app does not use (original halves superseded by aligned-food-pieces, alternates)
+/artwork/B02_F0?_*-left-master.png
+/artwork/B02_F0?_*-right-master.png
+/artwork/aligned-food-preview.jpg
+/artwork/B06_W03_woodpecker-on-trunk.png
+/artwork/B06_W04_woodpecker-in-cavity.png
+/artwork/Red-Headed Woodpecker Clinging Pose-6.png
+/artwork/Chimney Swift in Flight-4.png
+/artwork/Swift in Flight Sticker-1.png
+
+# Never publish
+.DS_Store
+node_modules/
+dist/
+*.zip
+*.tar.gz
+.env*

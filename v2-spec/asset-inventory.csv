@@ -1,0 +1,43 @@
+filename,original,width,height,mode,alpha_min_max
+V2_B01_01_swift-glide.png,V2_B01_01_swift-glid.png,1536,1024,RGBA,"(0, 254)"
+V2_B01_02_swift-upstroke.png,V2_B01_02_swift-upstroke.png,1536,1024,RGBA,"(0, 254)"
+V2_B01_03_swift-downstroke.png,V2_B01_03_swift-downstroke.png,1536,1024,RGBA,"(0, 254)"
+V2_B01_04_swift-swoop-catch.png,V2_B01_04_swift-swoop-catch.png,1536,1024,RGBA,"(0, 254)"
+V2_B01_05_swift-wall-cling.png,V2_B01_05_swift-wall-cling.png,1024,1536,RGBA,"(0, 254)"
+V2_B01_06_woodpecker-food-delivery.png,V2_B01_06_woodpecker-food-delivery.png,1536,1024,RGBA,"(0, 254)"
+V2_B02_01_exhibition-v2-base.png,V2_B02_01_exhibition-v2-base.png,1671,941,RGB,None
+V2_B02_02_bread-distractor.png,V2_B02_02_bread-distractor.png,1254,1254,RGBA,"(0, 255)"
+V2_B02_03_woodpecker-cavity-chicks.png,V2_B02_03_woodpecker-cavity-chicks.png,1254,1254,RGBA,"(0, 255)"
+V2_B02_04_flap-turbine-reveal.png,V2_B02_04_flap-turbine-reveal.png,768,768,RGBA,"(0, 255)"
+V2_B02_05_flap-open-chimney-reveal.png,V2_B02_05_flap-open-chimney-reveal.png,768,768,RGBA,"(0, 255)"
+V2_B02_06_flap-mesh-reveal.png,V2_B02_06_flap-mesh-reveal.png,768,768,RGBA,"(0, 255)"
+V2_B03_01_promise-plant-for-insects.png,V2_B03_01_promise-plant-for-insects.png,1254,1254,RGBA,"(0, 255)"
+V2_B03_02_promise-skip-the-spray.png,V2_B03_02_promise-skip-the-spray.png,1254,1254,RGBA,"(0, 255)"
+V2_B03_03_promise-report-a-sighting.png,V2_B03_03_promise-report-a-sighting.png,1254,1254,RGBA,"(0, 255)"
+V2_B03_04_promise-speak-for-trees.png,V2_B03_04_promise-speak-for-trees.png,1254,1254,RGBA,"(2, 252)"
+V2_B03_05_promise-protect-nesting-spaces.png,V2_B03_05_promise-protect-nesting-spaces.png,1254,1254,RGBA,"(0, 253)"
+V2_B03_06_promise-station-closeup.png,V2_B03_06_promise-station-closeup.png,1774,887,RGBA,"(0, 255)"
+V2_B04_01_woodland-restoration-base.png,V2_B04_01_woodland-restoration-base.png,1086,1448,RGB,None
+V2_B04_02_woodland-restoration-future.png,V2_B04_02_woodland-restoration-future.png,1086,1448,RGBA,"(17, 250)"
+V2_B04_03_woodland-native-berry-shrub.png,V2_B04_03_woodland-native-berry-shrub.png,1254,1254,RGBA,"(0, 255)"
+V2_B04_04_woodland-oak-sapling.png,V2_B04_04_woodland-oak-sapling.png,1086,1448,RGBA,"(0, 255)"
+V2_B04_05_woodland-paving-choice.png,V2_B04_05_woodland-paving-choice.png,1254,1254,RGBA,"(0, 255)"
+V2_B04_06_woodland-gravel-choice.png,V2_B04_06_woodland-gravel-choice.png,1254,1254,RGBA,"(0, 255)"
+V2_B05_01_tree-healthy-mature.png,V2_B05_01_tree-healthy-mature.png,1448,1086,RGB,None
+V2_B05_02_tree-safe-standing-dead.png,V2_B05_02_tree-safe-standing-dead.png,1448,1086,RGB,None
+V2_B05_03_tree-unstable-near-path.png,V2_B05_03_tree-unstable-near-path.png,1448,1086,RGB,None
+V2_B05_04_development-original-plan.png,V2_B05_04_development-original-plan.png,1448,1086,RGB,None
+V2_B05_05_development-partial-plan.png,V2_B05_05_development-partial-plan.png,1448,1086,RGB,None
+V2_B05_06_development-habitat-plan.png,V2_B05_06_development-habitat-plan.png,1448,1086,RGB,None
+V2_B06_01_chimney-exterior.png,V2_B06_01_chimney-exterior.png,852,1846,RGB,None
+V2_B06_02_chimney-interior-cutaway.png,V2_B06_02_chimney-interior-cutaway.png,1448,1086,RGB,None
+V2_B06_03_chimney-blocking-cap.png,V2_B06_03_chimney-blocking-cap.png,1536,1024,RGBA,"(0, 254)"
+V2_B06_04_balcony-base.png,V2_B06_04_balcony-base.png,852,1846,RGB,None
+V2_B06_05_community-garden-base.png,V2_B06_05_community-garden-base.png,852,1846,RGB,None
+V2_B06_06_garden-sprayer.png,V2_B06_06_garden-sprayer.png,1254,1254,RGBA,"(0, 255)"
+V2_B07_01_balcony-empty-pot.png,V2_B07_01_balcony-empty-pot.png,1254,1254,RGBA,"(0, 255)"
+V2_B07_02_balcony-early-columbine.png,V2_B07_02_balcony-early-columbine.png,1086,1448,RGBA,"(0, 255)"
+V2_B07_03_balcony-mid-bergamot.png,V2_B07_03_balcony-mid-bergamot.png,1086,1448,RGBA,"(0, 255)"
+V2_B07_04_balcony-late-aster.png,V2_B07_04_balcony-late-aster.png,1086,1448,RGBA,"(0, 255)"
+V2_B07_05_balcony-native-grass.png,V2_B07_05_balcony-native-grass.png,1086,1448,RGBA,"(0, 255)"
+V2_B07_06_balcony-artificial-flowers.png,V2_B07_06_balcony-artificial-flowers.png  .png,1086,1448,RGBA,"(0, 255)"
