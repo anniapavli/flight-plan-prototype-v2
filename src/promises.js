@@ -10,6 +10,7 @@ const status = get('#save-status');
 const art = card => '/artwork/v2/' + card.image;
 let opener, current, parentPanel;
 
+const credit = 'Photo supplied for this prototype; source to be confirmed.';
 const photo = id => '/artwork/v2/photos/'+id+'-real.webp';
 const phone = document.querySelector('#mobile .phone');
 const home = panel.parentNode;
